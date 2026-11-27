@@ -1,0 +1,17 @@
+<h1>Set access code</h1>
+
+<p>Question: {{ question.question_text }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="access_code">New access code:</label>
+    <input
+        type="password"
+        id="access_code"
+        name="access_code"
+        required
+    >
+
+    <button type="submit">Save access code</button>
+</form>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security Testing App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .question {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .question .buttons {
+            justify-content: flex-start;
+            margin: 12px 0 0;
+        }
+
+        .question .button {
+            font-size: 13px;
+            padding: 9px 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Security Testing App</h1>
+
+    <div class="buttons">
+        <a class="button" href="{% url 'polls:index' %}">
+            View Questions
+        </a>
+
+        <a class="button" href="{% url 'polls:search' %}">
+            Search Questions
+        </a>
+
+        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button class="button" type="submit">
+                    Logout
+                </button>
+            </form>
+        {% else %}
+            <a class="button" href="{% url 'login' %}">
+                Login
+            </a>
+        {% endif %}
+    </div>
+
+    <h2>Question Actions</h2>
+
+    {% for question in questions %}
+        <div class="question">
+            <strong>{{ question.question_text }}</strong>
+
+            <div class="buttons">
+                <a class="button"
+                   href="{% url 'polls:detail' question.id %}">
+                    View
+                </a>
+
+                <a class="button"
+                   href="{% url 'polls:edit_question' question.id %}">
+                    Edit
+                </a>
+
+                <a class="button"
+                   href="{% url 'polls:set_access_code' question.id %}">
+                    Set Access Code
+                </a>
+
+                <a class="button"
+                   href="{% url 'polls:check_access_code' question.id %}">
+                    Check Access Code
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No questions available.</p>
+    {% endfor %}
+</body>
+</html>

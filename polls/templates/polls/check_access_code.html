@@ -1,0 +1,16 @@
+<h1>Check access code</h1>
+
+<p>Question: {{ question.question_text }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="access_code">Access code:</label>
+    <input type="password" id="access_code" name="access_code" required>
+
+    <button type="submit">Check code</button>
+</form>
+
+{% if message %}
+    <p>{{ message }}</p>
+{% endif %}
